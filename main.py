@@ -25,7 +25,7 @@ employee_db : dict[int , str] = {
 }
 
 @app.get("/employee/{emp_id}")
-async def employees(emp_id: int,):
+async def employees(emp_id: int = Path(..., ge=1000, lt=10000, title="Employee ID", description="4 digit employee ID")):
     return {"message": "Problem 2", "Employee ID": emp_id}
 
 
